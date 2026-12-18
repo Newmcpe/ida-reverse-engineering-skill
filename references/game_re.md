@@ -120,6 +120,10 @@ hierarchy names itself.
   (holding the mangled `.?AV` class name) and `ClassHierarchyDescriptor` (base classes). IDA's
   own RTTI analysis, or plugins/scripts (classic `classinformer`, modern equivalents), parse these
   and name vtables `ClassName::vftable`, then you can name the virtual methods underneath.
+  **Bundled:** `scripts/msvc_rtti_scan.py` does exactly this deterministically through `execute_python` —
+  recovering class names, vtables, and inheritance, with `apply=True` to write them back. Where
+  RTTI is stripped, `scripts/vtable_scan.py` recovers vtables structurally and locates their
+  constructors, and `scripts/alloc_size_map.py` gives you true object sizes from `new` sites.
 - **Itanium (Linux/macOS, GCC/Clang):** `_ZTV*` (vtable), `_ZTI*` (typeinfo), `_ZTS*` (type-name
   string) symbols, demangled with the standard demangler.
 - Once vtables are named, set accurate prototypes on the virtual methods so types propagate through
@@ -158,7 +162,7 @@ intrinsics:
 - **Recognizable operations:** dot product (multiply + horizontal add), normalize (dot → rsqrt →
   multiply), matrix×matrix / matrix×vector, quaternion multiply and slerp, cross product.
 - **Type the operands** as `Vector2`/`Vector3`/`Vector4`/`Quaternion`/`Matrix4x4` (`float[4]`,
-  `float[16]`) via `declare_type` + `set_type`. Once a function's params are `Vector3*`, dozens of
+  `float[16]`) via `RE.declare` + `RE.set_types`. Once a function's params are `Vector3*`, dozens of
   shuffles and `movups` turn into field access and the intent becomes obvious.
 - A small library of these math structs, declared once, pays off across the entire binary — most
   gameplay code touches transforms.
@@ -191,8 +195,8 @@ The central technique of game RE: recover the entity/actor/object struct (the th
 position, health, state, flags, the component list), and a huge amount of logic becomes legible at
 once because every gameplay function reads and writes it.
 
-- Find a hot object (the player, an actor) by following what `xrefs_to` the most-referenced globals
-  touch, or what survives across frames. Map its fields with `struct_recovery.py` and `set_type`.
+- Find a hot object (the player, an actor) by following what `RE.xrefs_to` reports for the most-referenced globals
+  touch, or what survives across frames. Map its fields with `struct_recovery.py` and `RE.set_types`.
 - "Offset hunting" — locating the displacement of `health`, `position`, `team`, etc. within that
   struct — is the same struct-recovery loop from the main methodology, just framed as the modder's
   goal. Once typed, `*(player + 0x1A0)` reads as `player->health` everywhere.

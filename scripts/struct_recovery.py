@@ -4,7 +4,7 @@ struct_recovery.py — Draft a C struct skeleton from a function's memory-access
 Accelerates the highest-leverage step of the RE loop: turning `*(a1 + 0x10)` into `a1->length`.
 For the chosen function it collects simple `[base_register + constant]` memory accesses, infers
 each field's width from the operand size, and prints a C `struct` you can hand to the MCP's
-declare_type, then apply to the base pointer with set_type. Re-decompile and the offset math
+RE.declare (re_helpers.py), then apply to the base pointer with RE.set_types. Re-decompile and the offset math
 collapses into named fields.
 
 HEURISTIC — review before applying:
@@ -18,8 +18,8 @@ HEURISTIC — review before applying:
 HOW TO RUN
   In IDA:    put the cursor in the target function, then File > Script file... > struct_recovery.py
              (or pass an address as the first script argument).
-  Via MCP:   paste into py_eval(code=...) and call recover(0xADDRESS) (or recover() for the
-             current function).
+  Via MCP:   send this file as execute_python(code=<file contents>) once per database, then call
+             recover(0xADDRESS). Headless workers have no cursor, so always pass an address.
 """
 
 import re
@@ -143,8 +143,8 @@ def recover(ea=None):
         print("\n// base register seen: %s   (max offset 0x%X)" % (reg, max(offs)))
         print(decl)
         print("// apply with the MCP, then re-decompile:")
-        print("//   declare_type(<the struct above>)")
-        print("//   set_type(<the variable holding %s> -> %s*)" % (reg, struct_name))
+        print("//   RE.declare(<the struct above>)")
+        print("//   RE.set_types([{\"func\": F, \"local\": <var holding %s>, \"type\": \"%s *\"}])" % (reg, struct_name))
 
     print("=" * 60)
     return results

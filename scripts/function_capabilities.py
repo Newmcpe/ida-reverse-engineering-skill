@@ -13,7 +13,8 @@ HOW IT WORKS
 
 HOW TO RUN
   In IDA:    File > Script file... > function_capabilities.py
-  Via MCP:   paste into py_eval(code=...); it prints the ranking. Or call rank().
+  Via MCP:   send this file as execute_python(code=<file contents>) once per database, then call
+             rank() in a later execute_python call.
 """
 
 from collections import defaultdict

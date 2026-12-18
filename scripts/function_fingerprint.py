@@ -10,7 +10,9 @@ Read-only; writes a JSON file.
 
 HOW TO RUN
   In IDA:    File > Script file... > function_fingerprint.py  (writes next to the .idb)
-  Via MCP:   paste into py_eval(code=...); call fingerprint() or fingerprint("/path/out.json").
+  Via MCP:   send this file as execute_python(code=<file contents>) once per database, then call
+             fingerprint("/path/out.json"). For two databases, run it per instance_id (each DB has
+             its own namespace, so load the file into both).
 
 DIFFING TWO DATABASES
   Run in each, then compare the JSON: equal fingerprints = unchanged functions; fingerprints

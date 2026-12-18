@@ -7,12 +7,15 @@ It reads bytes from the current view (debugger-aware while a debug session is ac
 them to a file, reporting size and entropy so you can tell whether the result is still packed.
 
 Run untrusted samples only inside an isolated, disposable VM. To debug via MCP, enable the
-debugger extension (server URL with `?ext=dbg`).
+a live debug session. The Hex-Rays IDA MCP has no debugger tools: this only works when the
+database is GUI-backed (open_database -> backend "gui") and the user has a process suspended in
+IDA's debugger. Headless idalib/idat workers generally can't debug.
 
 HOW TO RUN
   In IDA:    File > Script file... > dump_region.py, then call dump(start, size) /
              dump_segment("name") from the Output window, or set the constants below and run.
-  Via MCP:   paste into py_eval(code=...); call dump(0xADDR, 0xSIZE) or dump_segment(".text").
+  Via MCP:   send this file as execute_python(code=<file contents>) once per database, then call
+             dump(0xADDR, 0xSIZE) or dump_segment(".text") while the process is suspended.
 """
 
 import os

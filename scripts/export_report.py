@@ -8,7 +8,8 @@ human (or the agent) can write. Saves you from reinventing the report structure 
 
 HOW TO RUN
   In IDA:    File > Script file... > export_report.py   (writes next to the .idb by default)
-  Via MCP:   paste into py_eval(code=...); call export_report() or export_report("/path/out.md").
+  Via MCP:   send this file as execute_python(code=<file contents>) once per database, then call
+             export_report("/path/out.md") (an explicit path is best in headless workers).
 """
 
 import os

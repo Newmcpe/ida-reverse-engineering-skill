@@ -15,7 +15,8 @@ SCOPE / HEURISTIC
 HOW TO RUN
   In IDA:    cursor in a function then File > Script file...  (or pass an address argument);
              with no argument it scans ALL functions.
-  Via MCP:   paste into py_eval(code=...); call recover() (all) or recover(0xADDR) (one function).
+  Via MCP:   send this file as execute_python(code=<file contents>) once per database, then call
+             recover() (all) or recover(0xADDR) (one function).
 """
 
 import re

@@ -7,7 +7,8 @@ that handles a URL, a registry key, a file path, or a format string. Read-only.
 
 HOW TO RUN
   In IDA:    File > Script file... > string_xref_map.py
-  Via MCP:   paste into py_eval(code=...); it prints the map. Or call string_map().
+  Via MCP:   send this file as execute_python(code=<file contents>) once per database, then call
+             string_map() in a later execute_python call.
 """
 
 import re

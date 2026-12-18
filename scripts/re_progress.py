@@ -15,8 +15,8 @@ WHAT IT REPORTS
 
 HOW TO RUN
   In IDA:        File > Script file... > re_progress.py
-  Via MCP:       paste this whole file into py_eval(code=...), it prints a report.
-                 Or call report() / report(deep=True) after pasting.
+  Via MCP:       send this file as execute_python(code=<file contents>), then call report() /
+                 report(deep=True) in a later call (the __main__ block does not run there).
 
 NOTE
   Decompiler comments are stored separately from function comments; this script's comment check

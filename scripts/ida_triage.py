@@ -17,7 +17,8 @@ WHAT IT REPORTS
 
 HOW TO RUN
   In IDA:    File > Script file... > ida_triage.py
-  Via MCP:   paste into py_eval(code=...); it prints the report. Or call triage().
+  Via MCP:   send this file as execute_python(code=<file contents>) once per database, then call
+             triage() in a later execute_python call.
 """
 
 import math

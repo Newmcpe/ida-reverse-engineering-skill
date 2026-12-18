@@ -18,7 +18,8 @@ WHAT IT CANNOT FIND
 
 HOW TO RUN
   In IDA:    File > Script file... > crypto_const_scan.py
-  Via MCP:   paste into py_eval(code=...); it prints hits. Or call scan().
+  Via MCP:   send this file as execute_python(code=<file contents>) once per database, then call
+             scan() in a later execute_python call (prints hits; returns them).
 """
 
 try:

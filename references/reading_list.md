@@ -21,7 +21,7 @@ on what each is best for. Point the user here when they ask how to learn or go d
 A reasonable path: *Practical Malware Analysis* (technique + labs) → *The IDA Pro Book* (master
 the tool) → *Practical Binary Analysis* (modern foundations) → then specialize by platform
 (*Windows Internals*, *The Art of Mac Malware*, *Learning Linux Binary Analysis*). Pair all of it
-with constant hands-on practice on crackmes.one and the MCP's own sample dataset.
+with constant hands-on practice on crackmes.one and MCP practice datasets.
 
 ---
 
@@ -68,21 +68,25 @@ with constant hands-on practice on crackmes.one and the MCP's own sample dataset
 
 ## Online resources
 
-- **mrexodia/ida-pro-mcp** — github.com/mrexodia/ida-pro-mcp. The MCP server this skill targets: README, prompt-engineering notes, and the companion **mcp-reversing-dataset** repo of sample binaries and prompts for practice.
+- **HexRaysSA/ida-mcp** — github.com/HexRaysSA/ida-mcp. The official Hex-Rays IDA MCP server this skill targets (README, `docs/ARCHITECTURE.md`), built on **HexRaysSA/ida-nexus** (multi-client database sharing). Docs: docs.hex-rays.com → Add-ons → IDA MCP, including the multi-binary *ParcelDesk* walkthrough.
+- **HexRaysSA/ida-domain** — the Pythonic IDA API that `execute_python` exposes as `db`; its `_examples/ida-python-equivalents/` folder maps classic IDAPython samples to ida-domain.
+- **mrexodia/ida-pro-mcp** — the community MCP server this skill used to target; its **mcp-reversing-dataset** remains good MCP-agnostic practice material.
 - **onethawt/reverseengineering-reading-list** — github.com/onethawt/reverseengineering-reading-list. A large, well-maintained index of RE articles, books, papers, and tools.
-- **Hex-Rays documentation & IDAPython API** — docs.hex-rays.com. Authoritative reference for IDA, the decompiler, FLIRT/Lumina, and the IDAPython API you'll use via `py_eval`. The Hex-Rays blog has deep decompiler/scripting posts.
+- **Hex-Rays documentation & IDAPython API** — docs.hex-rays.com. Authoritative reference for IDA, the decompiler, FLIRT/Lumina, and the IDAPython API you'll use via `execute_python`. Read the 9.4/9.5 release notes — FLIRT 2.0, Rust/Go/Swift recovery, bitfields, switch recovery, and recursive decompilation change what you need to do by hand. The Hex-Rays blog has deep decompiler/scripting posts.
 - **OALabs (OpenAnalysis)** — youtube + openanalysis.net. Practical, current malware RE walkthroughs and tooling; one of the best free resources for real-world technique.
 - **MalwareUnicorn workshops** — malwareunicorn.org/workshops (RE101 / RE102). Excellent structured introductions.
 - **MalwareTech** — malwaretech.com. Beginner-friendly malware RE challenges and courses.
 - **Azeria Labs** — azeria-labs.com. The go-to for ARM/ARM64 assembly and exploitation.
 - **Compiler Explorer** — godbolt.org. See exactly how source compiles to assembly across compilers/flags; the fastest way to build "what does this pseudocode pattern come from" intuition.
 - **Mandiant/Google FLARE tooling** — `capa` (capability detection from binaries) and `FLOSS` (automatic string deobfuscation) pair extremely well with IDA during triage.
-- **Helper libraries** — `capstone` (disassembly), `unicorn` (CPU emulation, great for solving decoders), `LIEF`/`pefile` (binary parsing). Useful from `py_eval` or alongside IDA.
+- **Helper libraries** — `capstone` (disassembly), `unicorn` (CPU emulation, great for solving decoders), `LIEF`/`pefile` (binary parsing). Useful from `execute_python` (if installed in IDA's Python env) or alongside IDA.
+- **Patch/version diffing** — BinDiff, Diaphora, and IDA Teams' `git diff` for databases; pair with `scripts/function_fingerprint.py`.
 
 ## Practice
 
 - **crackmes.one** — graded crackmes from beginner to brutal; the standard practice ground.
-- **mcp-reversing-dataset** (mrexodia) — purpose-built to exercise an MCP-driven workflow.
+- **mcp-reversing-dataset** (mrexodia) — purpose-built to exercise an MCP-driven workflow (works with any IDA MCP).
+- **ParcelDesk demo** (Hex-Rays) — a small multi-binary challenge from the IDA MCP docs; good for practicing `open_database` across several DLLs.
 - **ROP Emporium**, **pwn.college**, **Nightmare** — exploitation/RE practice; the RE portions sharpen static and dynamic skills.
 - **Flare-On Challenge** — Mandiant's annual RE CTF; past challenges + write-ups are a goldmine.
 
